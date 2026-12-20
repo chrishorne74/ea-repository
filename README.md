@@ -65,6 +65,7 @@ npm run dev:mcp       # Start local stdio MCP server for IDE agents
 - [How This Repository Enables Modern Enterprise Architecture](docs/architecture-enabler.md)
 - [Full Features & Capabilities Guide](docs/features.md)
 - [Concept Architecture & Container/GitHub Design](docs/architecture.md)
+- [Executive Slidepack (.pptx — with Live Demo Appendix)](docs/Enterprise-Architecture-Repository-Executive-Deck.pptx)
 - [Concept Architecture Word Document (.docx)](docs/Enterprise-Architecture-Repository-Concept-Architecture.docx) & [Editable draw.io Diagrams](docs/diagrams/)
 - [ArchiMate 4.0 Baseline Metamodel (Minimal 1-2-3 Core)](docs/metamodel.md)
 - [ServiceNow CSDM to ArchiMate 4.0 Mapping & Anti-CMDB-Replica Guide](docs/servicenow-csdm-mapping.md)
