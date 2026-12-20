@@ -13,6 +13,7 @@ from pptx.util import Inches, Pt
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DIAG_DIR = REPO_ROOT / "docs" / "diagrams"
+SHOT_DIR = REPO_ROOT / "docs" / "screenshots"
 OUT_PPTX = REPO_ROOT / "docs" / "Enterprise-Architecture-Repository-Executive-Deck.pptx"
 
 # Palette
@@ -408,107 +409,95 @@ def build_deck():
     add_footer(s9, 9, dark=True)
 
     # ------------------------------------------------------------------
-    # SLIDE 10: Appendix — Demo Walkthrough Part 1 (Visuals & Portfolio)
+    # SLIDE 10: Appendix — Demo 1: Interactive Visual Graph (Screenshot + Commentary)
     # ------------------------------------------------------------------
     s10 = prs.slides.add_slide(blank)
     set_bg(s10, LIGHT_BG)
-    add_header(s10, "Appendix — Live Demo (Minutes 1-5)", "Demo Part 1: Visual Graph Drill-Down & Executive Portfolio Views")
+    add_header(s10, "Appendix — Live Demo (1 of 4)", "Interactive Visual Graph: Drill-Down, Drill-Up & ArchiMate 4 Mode")
+    s10.shapes.add_picture(str(SHOT_DIR / "demo-01-visual-graph.png"), Inches(0.55), Inches(1.42), width=Inches(8.55))
     add_card(
-        s10, 0.6, 1.5, 5.9, 2.55,
-        "Step 1: Visual Graph & ArchiMate 4 Mode (2 min)",
+        s10, 9.3, 1.42, 3.4, 5.35,
+        "Demo Commentary & Talk Track",
         [
-            "Open Visual Graph (L1) showing the 4 ArchiSurance Platforms.",
-            "Double-click 'Policy & Claims Administration Platform' to drill into L2 members & external neighbors.",
-            "Double-click 'Home & Away Policy Administration' for L3 1-hop/2-hop focus; click 'Drill Up' or breadcrumbs.",
-            "Toggle 'ArchiMate 4 Mode' ON/OFF to show canonical stereotypes appear on demand.",
+            "Zero ArchiMate jargon by default — everyday users navigate Platforms and Systems in plain English.",
+            "Double-click any Platform (L1) to drill into member systems (L2), then focus any node (L3) for 1-hop/2-hop impact.",
+            "Breadcrumbs & 'Drill Up' make executive zoom-out effortless.",
+            "Right-hand Inspector highlights Hosting Type, Tier 1 Criticality & Restricted Data Classification.",
+            "Toggle 'ArchiMate 4 Mode' in the top bar to reveal canonical stereotypes on demand.",
         ],
         accent=CYAN,
-    )
-    add_card(
-        s10, 6.8, 1.5, 5.9, 2.55,
-        "Step 2: Portfolio & TIME Rationalization (1.5 min)",
-        [
-            "Open 'Portfolio & TIME' to show the 2x2 Invest / Migrate / Tolerate / Eliminate grid.",
-            "Highlight Fact Sheet Completeness % and verified Quality Seals.",
-            "Click 'Export Apps CSV' to demonstrate instant steering-committee / audit downloads.",
-            "Show Bulk CSV Import box for rapid onboarding.",
-        ],
-        accent=GREEN,
-    )
-    add_card(
-        s10, 0.6, 4.3, 5.9, 2.45,
-        "Step 3: Capability Heatmap & Integrations (1 min)",
-        [
-            "Open 'Capability Heatmap' — show 6 insurance capabilities with Tier 1 & Redundancy badges.",
-            "Open 'Integrations & Data' — filter by 'Restricted' to show instant regulatory data lineage.",
-        ],
-        accent=AMBER,
-    )
-    add_card(
-        s10, 6.8, 4.3, 5.9, 2.45,
-        "Step 4: Lifecycle Roadmap & EOL Radar (0.5 min)",
-        [
-            "Open 'Lifecycle Roadmap' — show Mainframe & CICS EOL dates alongside vendor contract renewals.",
-            "Click 'Mainframe' to jump straight to its Blast Radius & Renew Quality Seal button.",
-        ],
-        accent=RED,
     )
     add_footer(s10, 10)
 
     # ------------------------------------------------------------------
-    # SLIDE 11: Appendix — Demo Walkthrough Part 2 (AI & Target-State)
+    # SLIDE 11: Appendix — Demo 2: Portfolio & TIME Rationalization (Screenshot + Commentary)
     # ------------------------------------------------------------------
     s11 = prs.slides.add_slide(blank)
     set_bg(s11, LIGHT_BG)
-    add_header(s11, "Appendix — Live Demo (Minutes 6-10)", "Demo Part 2: AI Governance, Target-State Clones & Live AI Reporting")
+    add_header(s11, "Appendix — Live Demo (2 of 4)", "Application Portfolio Rationalization (TIME), Hygiene & CSV Export")
+    s11.shapes.add_picture(str(SHOT_DIR / "demo-02-portfolio-time.png"), Inches(0.55), Inches(1.42), width=Inches(8.55))
     add_card(
-        s11, 0.6, 1.5, 5.9, 2.55,
-        "Step 5: Confidence-Gated AI Review Inbox (2 min)",
+        s11, 9.3, 1.42, 3.4, 5.35,
+        "Demo Commentary & Talk Track",
         [
-            "Open 'AI Review Inbox' and submit a low-confidence (0.72) app proposal in plain language.",
-            "Show how < 0.85 routes to human review instead of polluting main.",
-            "Click 'Approve & Merge' (EA.Architect role) — element immediately appears in Graph & Portfolio.",
-            "Highlight that >= 0.85 deterministic CMDB updates auto-merge cleanly.",
+            "Brings LeanIX-style APM straight out of the Git YAML model — no separate spreadsheets.",
+            "2x2 TIME Grid separates Invest (Cloud Portal, CRM) from Migrate (Legacy PAS) and Tolerate.",
+            "Top KPI cards track Fact Sheet Completeness % and verified owner Quality Seals.",
+            "One-click CSV Export supports steering committees & auditors; Bulk CSV Import speeds onboarding.",
+            "Clicking any app jumps straight to its dependencies & Quality Seal renewal.",
         ],
         accent=GREEN,
-    )
-    add_card(
-        s11, 6.8, 1.5, 5.9, 2.55,
-        "Step 6: Point-in-Time Target-State Clone (1 min)",
-        [
-            "Open 'Target-State Clones' and create 'Claims Modernization 2027' scoped to Policy & Claims Platform.",
-            "Show the isolated Git scenario branch automatically capturing all platform members + 1-hop neighbors.",
-        ],
-        accent=CYAN,
-    )
-    add_card(
-        s11, 0.6, 4.3, 5.9, 2.45,
-        "Step 7: Live Conversational AI Guide (1 min)",
-        [
-            "Click 'AI Guide' drawer and ask: 'What platforms do we have and what are our EOL risks?'",
-            "Point out the live tool-calling badge (get_platform_landscape, find_eol_risks) — grounded in real data, zero hallucinations.",
-        ],
-        accent=PURPLE,
-    )
-    add_card(
-        s11, 6.8, 4.3, 5.9, 2.45,
-        "Step 8: AI Executive Dashboard & Git/MCP (1 min)",
-        [
-            "Open 'AI Reports & Dashboards' -> click 'CIO Modernization Brief' to generate live KPIs, charts, findings & Markdown/PDF export.",
-            "Wrap up by showing the clean YAML files in GitHub & the /mcp endpoint for IDE agents.",
-        ],
-        accent=AMBER,
     )
     add_footer(s11, 11)
 
     # ------------------------------------------------------------------
-    # SLIDE 12: Appendix — Anticipated EA Team Q&A
+    # SLIDE 12: Appendix — Demo 3: Business Capability Heatmap (Screenshot + Commentary)
     # ------------------------------------------------------------------
     s12 = prs.slides.add_slide(blank)
     set_bg(s12, LIGHT_BG)
-    add_header(s12, "Appendix — Discussion Prep", "Anticipated Enterprise Architecture Team Q&A")
+    add_header(s12, "Appendix — Live Demo (3 of 4)", "Business Capability Heatmap & Redundancy / Risk Visibility")
+    s12.shapes.add_picture(str(SHOT_DIR / "demo-03-capability-heatmap.png"), Inches(0.55), Inches(1.42), width=Inches(8.55))
+    add_card(
+        s12, 9.3, 1.42, 3.4, 5.35,
+        "Demo Commentary & Talk Track",
+        [
+            "Maps all 6 ArchiSurance capabilities directly to supporting applications & TIME strategies.",
+            "Color-coded left borders spotlight EOL risk, Tier 1 criticality, and overlapping/redundant apps.",
+            "Pairs directly with the Integration & Data Lineage tab (filter by Restricted/Confidential) and Lifecycle Roadmap.",
+            "Gives CIOs and business leaders a single-pane capability view without reading a single ArchiMate diagram.",
+        ],
+        accent=AMBER,
+    )
+    add_footer(s12, 12)
+
+    # ------------------------------------------------------------------
+    # SLIDE 13: Appendix — Demo 4: Live AI Guide & Executive Reports (Screenshot + Commentary)
+    # ------------------------------------------------------------------
+    s13 = prs.slides.add_slide(blank)
+    set_bg(s13, LIGHT_BG)
+    add_header(s13, "Appendix — Live Demo (4 of 4)", "Live AI Guide (Tool-Calling) & On-Demand Executive Dashboards")
+    s13.shapes.add_picture(str(SHOT_DIR / "demo-04-ai-guide-reports.png"), Inches(0.55), Inches(1.42), width=Inches(8.55))
+    add_card(
+        s13, 9.3, 1.42, 3.4, 5.35,
+        "Demo Commentary & Talk Track",
+        [
+            "In-UI EA Guide answers plain-English questions by calling live repository tools (shown at bottom of reply) — zero hallucinations.",
+            "Automatically flags the deprecated Mainframe & CICS EOL risk (Oct 2026) in plain business terms.",
+            "AI Reports & Dashboards generates CIO/Compliance briefings with KPIs, bar charts, Markdown & Print/PDF export.",
+            "Works with any OpenAI-compatible LLM (local dev model today; private Azure OpenAI in production).",
+        ],
+        accent=PURPLE,
+    )
+    add_footer(s13, 13)
+
+    # ------------------------------------------------------------------
+    # SLIDE 14: Appendix — Anticipated EA Team Q&A
+    # ------------------------------------------------------------------
+    s14 = prs.slides.add_slide(blank)
+    set_bg(s14, LIGHT_BG)
+    add_header(s14, "Appendix — Discussion Prep", "Anticipated Enterprise Architecture Team Q&A")
     add_table(
-        s12, 0.6, 1.48, 12.1, 5.2,
+        s14, 0.6, 1.48, 12.1, 5.2,
         ["Likely Question from EA Team", "Concise Answer"],
         [
             ["Won't this duplicate ServiceNow CMDB?", "No. We sync only the architectural spine (cmdb_ci_business_app, Prod App Services, aggregated clusters, EOL dates). Ephemeral VMs, pods, IPs, and non-prod stay in ServiceNow, linked via servicenow_sys_id."],
@@ -518,7 +507,7 @@ def build_deck():
             ["Do we lose ArchiMate Exchange XML compatibility?", "No. Every YAML entity stores its canonical ArchiMate 4.0 type and relationship type, so a one-way Open Exchange XML exporter is a small ~200-line adapter if external EA tool import is ever required."],
         ],
     )
-    add_footer(s12, 12)
+    add_footer(s14, 14)
 
     prs.save(OUT_PPTX)
     print(f"Generated Executive Slidepack: {OUT_PPTX}")
