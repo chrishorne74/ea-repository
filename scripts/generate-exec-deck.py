@@ -77,7 +77,7 @@ def add_footer(slide, page_num: int, dark: bool = False):
     tf = tb.text_frame
     p = tf.paragraphs[0]
     r = p.add_run()
-    r.text = f"AI-Native Enterprise Architecture Repository  |  ArchiMate 4.0  |  Slide {page_num}"
+    r.text = f"AI-Native EA Repository  |  https://github.com/chrishorne74/ea-repository  |  Slide {page_num}"
     r.font.name = "Segoe UI"
     r.font.size = Pt(9)
     r.font.color.rgb = RGBColor(0x94, 0xA3, 0xB8) if dark else MUTED
@@ -130,6 +130,15 @@ def add_table(slide, x, y, w, h, headers, rows):
         r.font.size = Pt(10.5)
         r.font.bold = True
         r.font.color.rgb = WHITE
+
+    tb_gh = s1.shapes.add_textbox(Inches(0.9), Inches(6.55), Inches(11.5), Inches(0.4))
+    p_gh = tb_gh.text_frame.paragraphs[0]
+    r_gh = p_gh.add_run()
+    r_gh.text = "GitHub (Apache 2.0):  https://github.com/chrishorne74/ea-repository"
+    r_gh.font.name = "Segoe UI"
+    r_gh.font.size = Pt(12)
+    r_gh.font.bold = True
+    r_gh.font.color.rgb = RGBColor(0x38, 0xBD, 0xF8)
 
     for r_i, row in enumerate(rows):
         bg = LIGHT_BG if r_i % 2 == 1 else WHITE
@@ -209,6 +218,15 @@ def build_deck():
         r.font.size = Pt(11)
         r.font.bold = True
         r.font.color.rgb = WHITE
+
+    tb_gh = s1.shapes.add_textbox(Inches(0.9), Inches(6.55), Inches(11.5), Inches(0.4))
+    p_gh = tb_gh.text_frame.paragraphs[0]
+    r_gh = p_gh.add_run()
+    r_gh.text = "GitHub (Apache 2.0):  https://github.com/chrishorne74/ea-repository"
+    r_gh.font.name = "Segoe UI"
+    r_gh.font.size = Pt(12)
+    r_gh.font.bold = True
+    r_gh.font.color.rgb = RGBColor(0x38, 0xBD, 0xF8)
 
     # ------------------------------------------------------------------
     # SLIDE 2: Why Now — The Problem & The Shift
