@@ -4,6 +4,7 @@ AI-Native Enterprise Architecture Repository, embedding the draw.io PNG diagrams
 and including an Appendix with live demo walkthrough slides & EA Q&A.
 """
 
+import sys
 from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -14,7 +15,11 @@ from pptx.util import Inches, Pt
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DIAG_DIR = REPO_ROOT / "docs" / "diagrams"
 SHOT_DIR = REPO_ROOT / "docs" / "screenshots"
-OUT_PPTX = REPO_ROOT / "docs" / "Enterprise-Architecture-Repository-Executive-Deck.pptx"
+OUT_PPTX = (
+    Path(sys.argv[1])
+    if len(sys.argv) > 1
+    else REPO_ROOT / "docs" / "Enterprise-Architecture-Repository-Executive-Deck.pptx"
+)
 
 # Palette
 NAVY = RGBColor(0x0F, 0x17, 0x2A)
