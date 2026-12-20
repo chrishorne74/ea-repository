@@ -131,15 +131,6 @@ def add_table(slide, x, y, w, h, headers, rows):
         r.font.bold = True
         r.font.color.rgb = WHITE
 
-    tb_gh = s1.shapes.add_textbox(Inches(0.9), Inches(6.55), Inches(11.5), Inches(0.4))
-    p_gh = tb_gh.text_frame.paragraphs[0]
-    r_gh = p_gh.add_run()
-    r_gh.text = "GitHub (Apache 2.0):  https://github.com/chrishorne74/ea-repository"
-    r_gh.font.name = "Segoe UI"
-    r_gh.font.size = Pt(12)
-    r_gh.font.bold = True
-    r_gh.font.color.rgb = RGBColor(0x38, 0xBD, 0xF8)
-
     for r_i, row in enumerate(rows):
         bg = LIGHT_BG if r_i % 2 == 1 else WHITE
         for c_i, val in enumerate(row):
