@@ -1,0 +1,15 @@
+id: plat-app-crm
+name: Customer & CRM Platform
+description: Overarching application platform delivering customer onboarding, CRM, and self-service portals.
+archimate_type: ApplicationPlatform
+granularity: platform
+owner: role-crm-platform-team
+lifecycle: production
+hosting_type: hybrid
+application_tier: tier_1_critical
+data_classification: confidential
+provenance:
+  source_system: manual
+  last_updated_by: "architect:lead"
+  confidence: 1.0
+  last_verified_at: "2026-12-19T10:00:00Z"

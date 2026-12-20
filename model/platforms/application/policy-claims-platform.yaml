@@ -1,0 +1,15 @@
+id: plat-app-policy-claims
+name: Core Insurance Policy & Claims Platform
+description: Overarching application platform delivering underwriting, policy administration, and claims processing.
+archimate_type: ApplicationPlatform
+granularity: platform
+owner: role-crm-platform-team
+lifecycle: production
+hosting_type: saas
+application_tier: tier_1_critical
+data_classification: restricted
+provenance:
+  source_system: manual
+  last_updated_by: "architect:lead"
+  confidence: 1.0
+  last_verified_at: "2026-12-19T10:00:00Z"

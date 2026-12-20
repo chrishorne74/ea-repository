@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Architecture Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Enterprise Architecture Hub</h1>
+          <p class="subtitle">Plain-language architecture repository &bull; Powered by ArchiMate 4</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="toggle-pill" title="Show underlying ArchiMate 4 canonical types and relationship names">
+          <input type="checkbox" id="archimateToggle" />
+          <span>ArchiMate 4 Mode</span>
+        </label>
+        <div class="user-badge" id="userBadge">Loading user...</div>
+        <button class="btn btn-primary" id="toggleGuideBtn">✨ AI Guide</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar">
+        <button class="nav-item active" data-view="graph">🗺️ Visual Graph</button>
+        <button class="nav-item" data-view="platforms">🏛️ Platform Landscape</button>
+        <button class="nav-item" data-view="portfolio">📊 Portfolio &amp; TIME</button>
+        <button class="nav-item" data-view="capabilities">🧱 Capability Heatmap</button>
+        <button class="nav-item" data-view="integrations">🔗 Integrations &amp; Data</button>
+        <button class="nav-item" data-view="roadmap">📅 Lifecycle Roadmap</button>
+        <button class="nav-item" data-view="reports">📈 AI Reports &amp; Dashboards</button>
+        <button class="nav-item" data-view="explorer">🔎 Explorer &amp; Impact</button>
+        <button class="nav-item" data-view="risks">⚠️ EOL &amp; Risks</button>
+        <button class="nav-item" data-view="proposals">📥 AI Review Inbox <span class="badge" id="pendingCount">0</span></button>
+        <button class="nav-item" data-view="scenarios">🌿 Target-State Clones</button>
+
+        <div class="sidebar-footer">
+          <div class="stat-line"><span>Elements</span><strong id="statElements">-</strong></div>
+          <div class="stat-line"><span>Links</span><strong id="statRels">-</strong></div>
+          <div class="stat-line"><span>Auth</span><strong id="statAuth">-</strong></div>
+        </div>
+      </nav>
+
+      <main class="content" id="mainContent">
+        <!-- Populated dynamically by app.js -->
+      </main>
+
+      <aside class="guide-drawer" id="guideDrawer">
+        <div class="guide-header">
+          <div>
+            <h2>✨ EA Guide</h2>
+            <p>Ask in plain English — no ArchiMate knowledge needed</p>
+          </div>
+          <button class="icon-btn" id="closeGuideBtn" aria-label="Close AI Guide">&times;</button>
+        </div>
+
+        <div class="guide-chips">
+          <button class="chip" data-prompt="What platforms do we have?">What platforms do we have?</button>
+          <button class="chip" data-prompt="What are our End-of-Life risks and what do they impact?">Show EOL risks</button>
+          <button class="chip" data-prompt="Analyze the impact of the Mainframe">Impact of Mainframe</button>
+          <button class="chip" data-prompt="Which applications are Tier 1 Critical or Restricted?">Tier 1 &amp; Restricted apps</button>
+          <button class="chip" data-prompt="Help me propose a new Claims Mobile App">Add a new app</button>
+        </div>
+
+        <div class="guide-messages" id="guideMessages">
+          <div class="msg msg-bot">
+            Hi! I'm your <strong>EA Guide</strong>. Ask me about platforms, application dependencies, EOL risks, or target-state planning — I'll translate everything into plain language while keeping the ArchiMate 4 model clean underneath.
+          </div>
+        </div>
+
+        <form class="guide-input" id="guideForm">
+          <input type="text" id="guideInput" placeholder="Ask about a system, platform, or risk..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+id: plat-tech-aws-cloud
+name: AWS Enterprise Cloud Platform
+description: Shared Public Cloud technology platform providing Kubernetes, managed databases, and networking.
+archimate_type: TechnologyPlatform
+granularity: platform
+owner: role-cloud-platform-team
+lifecycle: production
+external_ids:
+  servicenow_sys_id: "tech-svc-aws-001"
+  servicenow_table: "cmdb_ci_service_technical"
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.96
+  last_verified_at: "2026-12-19T10:00:00Z"

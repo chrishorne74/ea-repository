@@ -1,0 +1,101 @@
+relationships:
+  - id: rel-portal-realizes-cust-mgmt
+    source_id: app-customer-portal
+    target_id: cap-customer-management
+    archimate_type: Realization
+    label: Delivers self-service customer management
+    provenance:
+      source_system: confluence
+      source_url: "https://wiki.example.com/display/ARCH/Customer+Portal+SAD"
+      last_updated_by: "agent:confluence-extractor"
+      confidence: 0.91
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-portal-flows-payment-gw
+    source_id: app-customer-portal
+    target_id: app-payment-gateway
+    archimate_type: Flow
+    label: Initiates card & BPAY payment requests (REST/TLS)
+    provenance:
+      source_system: drawio
+      source_url: "https://wiki.example.com/display/ARCH/Customer+Portal+SAD"
+      last_updated_by: "agent:diagram-parser"
+      confidence: 0.92
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-portal-accesses-cust-profile
+    source_id: app-customer-portal
+    target_id: data-customer-profile
+    archimate_type: Access
+    label: Reads and updates customer profile
+    provenance:
+      source_system: mermaid
+      last_updated_by: "agent:diagram-parser"
+      confidence: 0.93
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-eks-hosts-portal
+    source_id: node-aws-prod-eks
+    target_id: app-customer-portal
+    archimate_type: Serving
+    label: Hosts production portal containers
+    provenance:
+      source_system: servicenow
+      last_updated_by: "agent:servicenow-csdm-sync"
+      confidence: 0.96
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-pg14-powers-payment-gw
+    source_id: sw-postgres-14
+    target_id: app-payment-gateway
+    archimate_type: Serving
+    label: Transactional payment ledger database
+    provenance:
+      source_system: servicenow
+      last_updated_by: "agent:servicenow-csdm-sync"
+      confidence: 0.95
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-eks-located-sydney
+    source_id: node-aws-prod-eks
+    target_id: loc-aws-sydney
+    archimate_type: Association
+    label: Deployed in ap-southeast-2
+    provenance:
+      source_system: servicenow
+      last_updated_by: "agent:servicenow-csdm-sync"
+      confidence: 0.98
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-pas-realizes-policy-claims
+    source_id: app-policy-admin
+    target_id: cap-policy-claims
+    archimate_type: Realization
+    label: Delivers core underwriting, policy admin, and claims processing
+    provenance:
+      source_system: confluence
+      last_updated_by: "agent:confluence-extractor"
+      confidence: 0.93
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-portal-flows-pas
+    source_id: app-customer-portal
+    target_id: app-policy-admin
+    archimate_type: Flow
+    label: Submits quote, policy changes, and FNOL claim notifications
+    provenance:
+      source_system: drawio
+      last_updated_by: "agent:diagram-parser"
+      confidence: 0.91
+      last_verified_at: "2026-12-19T10:00:00Z"
+
+  - id: rel-pas-flows-payment-gw
+    source_id: app-policy-admin
+    target_id: app-payment-gateway
+    archimate_type: Flow
+    label: Triggers premium billing and claims payout disbursements
+    provenance:
+      source_system: drawio
+      last_updated_by: "agent:diagram-parser"
+      confidence: 0.92
+      last_verified_at: "2026-12-19T10:00:00Z"

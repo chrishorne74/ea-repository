@@ -1,0 +1,24 @@
+id: app-policy-admin
+name: Policy & Claims Core (PAS)
+description: Core insurance policy administration and claims lifecycle engine.
+archimate_type: ApplicationComponent
+granularity: system
+parent_platform: plat-app-policy-claims
+owner: role-crm-platform-team
+lifecycle: production
+hosting_type: saas
+application_tier: tier_1_critical
+data_classification: restricted
+external_ids:
+  servicenow_sys_id: "bapp-pas-core-003"
+  servicenow_table: "cmdb_ci_business_app"
+  confluence_pages:
+    - "https://wiki.example.com/display/ARCH/Core+PAS+Solution+Architecture"
+attributes:
+  business_criticality: "1 - most critical"
+  apra_cps_234_scope: true
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.96
+  last_verified_at: "2026-12-19T10:00:00Z"

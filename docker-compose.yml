@@ -1,0 +1,44 @@
+# Decoupled two-container stack — ready for local Docker, Cloud Run, GKE, or EKS
+services:
+  ea-api:
+    build: .
+    container_name: ea-repository-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - EA_MODEL_DIR=/app/model
+      - EA_STATE_DIR=/app/.ea-state
+      # Set AUTH_MODE=entra for production Microsoft Entra ID user-specific login
+      - AUTH_MODE=${AUTH_MODE:-dev}
+      - DEV_USER_ROLES=${DEV_USER_ROLES:-EA.Viewer,EA.Contributor,EA.Architect}
+      - ENTRA_TENANT_ID=${ENTRA_TENANT_ID:-}
+      - ENTRA_CLIENT_ID=${ENTRA_CLIENT_ID:-}
+      - ENTRA_AUDIENCE=${ENTRA_AUDIENCE:-}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost:8085}
+      # Separate GitHub `ea-model` repo (leave blank for local mounted model mode)
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - GITHUB_MODEL_OWNER=${GITHUB_MODEL_OWNER:-}
+      - GITHUB_MODEL_REPO=${GITHUB_MODEL_REPO:-}
+      - GITHUB_MODEL_BRANCH=${GITHUB_MODEL_BRANCH:-main}
+      - EA_CONFIDENCE_THRESHOLD=${EA_CONFIDENCE_THRESHOLD:-0.85}
+      # OpenAI-compatible LLM (Azure OpenAI, OpenAI, Ollama, llama-swap, LiteLLM)
+      - LLM_BASE_URL=${LLM_BASE_URL:-http://localhost:11434/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - LLM_API_KEY=${LLM_API_KEY:-not-required}
+    volumes:
+      - ${EA_MODEL_HOST_DIR:-./model}:/app/model
+      - ea_state:/app/.ea-state
+    restart: unless-stopped
+
+  ea-ui:
+    build: ./ui
+    container_name: ea-repository-ui
+    ports:
+      - "${EA_UI_PORT:-8085}:80"
+    depends_on:
+      - ea-api
+    restart: unless-stopped
+
+volumes:
+  ea_state:

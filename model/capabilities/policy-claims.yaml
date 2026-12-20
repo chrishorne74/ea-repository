@@ -1,0 +1,11 @@
+id: cap-policy-claims
+name: Policy Administration & Claims Management
+description: Underwriting, policy issuance, endorsements, and end-to-end claims settlement for insurance products.
+archimate_type: Capability
+granularity: platform
+lifecycle: production
+provenance:
+  source_system: manual
+  last_updated_by: "architect:lead"
+  confidence: 1.0
+  last_verified_at: "2026-12-19T10:00:00Z"

@@ -1,0 +1,13 @@
+id: role-cloud-platform-team
+name: Enterprise Cloud Platform Team
+description: Platform engineering team operating the AWS Enterprise Cloud platform.
+archimate_type: Role
+lifecycle: production
+external_ids:
+  servicenow_sys_id: "grp-cloud-plat-01"
+  servicenow_table: "sys_user_group"
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.99
+  last_verified_at: "2026-12-19T10:00:00Z"

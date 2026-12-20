@@ -1,0 +1,15 @@
+id: data-customer-profile
+name: Customer Profile
+description: Core logical customer identity, contact details, and consent preferences.
+archimate_type: DataObject
+granularity: system
+lifecycle: production
+data_classification: confidential
+attributes:
+  data_classification: "Confidential - PII"
+provenance:
+  source_system: confluence
+  source_url: "https://wiki.example.com/display/ARCH/Customer+Portal+SAD"
+  last_updated_by: "agent:confluence-extractor"
+  confidence: 0.88
+  last_verified_at: "2026-12-19T10:00:00Z"

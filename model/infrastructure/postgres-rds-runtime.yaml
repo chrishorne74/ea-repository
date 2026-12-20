@@ -1,0 +1,16 @@
+id: sw-postgres-14
+name: PostgreSQL 14 (Managed RDS)
+description: Relational database runtime powering transactional customer and payment workloads.
+archimate_type: SystemSoftware
+granularity: runtime
+parent_platform: plat-tech-aws-cloud
+lifecycle: deprecated
+eol_date: "2026-11-12"
+external_ids:
+  servicenow_sys_id: "sw-pg14-001"
+  servicenow_table: "sn_apm_tpm_software_model"
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.95
+  last_verified_at: "2026-12-19T10:00:00Z"

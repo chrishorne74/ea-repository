@@ -1,0 +1,24 @@
+id: app-payment-gateway
+name: Enterprise Payment Gateway
+description: Centralised payment orchestration and PCI-compliant gateway service.
+archimate_type: ApplicationComponent
+granularity: system
+parent_platform: plat-app-payments
+owner: role-crm-platform-team
+lifecycle: production
+hosting_type: paas
+application_tier: tier_1_critical
+data_classification: restricted
+external_ids:
+  servicenow_sys_id: "bapp-pay-gw-002"
+  servicenow_table: "cmdb_ci_business_app"
+  confluence_pages:
+    - "https://wiki.example.com/display/ARCH/Payment+Gateway+HLD"
+attributes:
+  business_criticality: "1 - most critical"
+  pci_scope: true
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.94
+  last_verified_at: "2026-12-19T10:00:00Z"

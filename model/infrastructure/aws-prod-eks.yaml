@@ -1,0 +1,16 @@
+id: node-aws-prod-eks
+name: AWS Prod EKS Cluster (ap-southeast-2)
+description: Aggregated production Kubernetes hosting cluster for customer-facing workloads.
+archimate_type: Node
+granularity: cluster
+parent_platform: plat-tech-aws-cloud
+owner: role-cloud-platform-team
+lifecycle: production
+external_ids:
+  servicenow_sys_id: "k8s-prod-eks-001"
+  servicenow_table: "cmdb_ci_k8s_cluster"
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.97
+  last_verified_at: "2026-12-19T10:00:00Z"

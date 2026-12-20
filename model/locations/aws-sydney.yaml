@@ -1,0 +1,11 @@
+id: loc-aws-sydney
+name: AWS Sydney (ap-southeast-2)
+description: Primary Australian public cloud hosting region.
+archimate_type: Location
+granularity: site
+lifecycle: production
+provenance:
+  source_system: manual
+  last_updated_by: "architect:lead"
+  confidence: 1.0
+  last_verified_at: "2026-12-19T10:00:00Z"

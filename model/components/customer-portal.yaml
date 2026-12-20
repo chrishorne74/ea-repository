@@ -1,0 +1,24 @@
+id: app-customer-portal
+name: Customer Self-Service Portal
+description: Web and mobile portal allowing customers to manage profiles and initiate payments.
+archimate_type: ApplicationComponent
+granularity: system
+parent_platform: plat-app-crm
+owner: role-crm-platform-team
+lifecycle: production
+hosting_type: paas
+application_tier: tier_1_critical
+data_classification: confidential
+external_ids:
+  servicenow_sys_id: "bapp-cust-portal-001"
+  servicenow_table: "cmdb_ci_business_app"
+  servicenow_url: "https://instance.service-now.com/nav_to.do?uri=cmdb_ci_business_app.do?sys_id=bapp-cust-portal-001"
+  confluence_pages:
+    - "https://wiki.example.com/display/ARCH/Customer+Portal+SAD"
+attributes:
+  business_criticality: "1 - most critical"
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.95
+  last_verified_at: "2026-12-19T10:00:00Z"

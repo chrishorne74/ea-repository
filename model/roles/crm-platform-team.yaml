@@ -1,0 +1,13 @@
+id: role-crm-platform-team
+name: Customer & Digital Engineering Team
+description: Product engineering team owning Customer & CRM applications.
+archimate_type: Role
+lifecycle: production
+external_ids:
+  servicenow_sys_id: "grp-crm-eng-01"
+  servicenow_table: "sys_user_group"
+provenance:
+  source_system: servicenow
+  last_updated_by: "agent:servicenow-csdm-sync"
+  confidence: 0.99
+  last_verified_at: "2026-12-19T10:00:00Z"

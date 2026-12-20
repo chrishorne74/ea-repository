@@ -1,0 +1,30 @@
+{
+  "name": "ea-repository",
+  "version": "0.1.0",
+  "description": "AI-Native Enterprise Architecture Repository backed by GitHub, ArchiMate 4, SQLite projection cache, REST API, and MCP Server",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "validate": "tsx src/cli/validate.ts",
+    "import:archimate3": "tsx src/cli/import-archimate3.ts",
+    "dev:api": "tsx src/api/server.ts",
+    "start:api": "node dist/api/server.js",
+    "dev:mcp": "tsx src/mcp/server.ts",
+    "start:mcp": "node dist/mcp/server.js",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "jose": "^6.0.11",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
